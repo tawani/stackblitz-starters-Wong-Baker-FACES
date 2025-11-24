@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, forwardRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -11,7 +12,7 @@ interface FaceRating {
   selector: 'app-wong-baker-faces-3',
   templateUrl: './wong-baker-faces.component-3.html',
   styleUrls: ['./wong-baker-faces.component-3.css'],
-  // **KEY CHANGE:** Provide the component as a ControlValueAccessor
+  imports: [CommonModule],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
