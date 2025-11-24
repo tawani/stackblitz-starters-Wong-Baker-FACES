@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { WongBakerFacesComponent } from './wong-baker-faces/wong-baker-faces.component';
+import { WongBakerFaces3Component } from './wong-baker-faces-3/wong-baker-faces.component-3';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
@@ -10,13 +13,39 @@ import { WongBakerFacesComponent } from './wong-baker-faces/wong-baker-faces.com
       Learn more about Angular
     </a>
     <app-wong-baker-faces (painScoreSelected)="handlePainSelection($event)"></app-wong-baker-faces>
+    <div>&nbsp;</div>
+
+    <form [formGroup]="painForm">
+      <app-wong-baker-faces-3 formControlName="painLevel"></app-wong-baker-faces-3>
+      <p>Current Form Value: {{ painForm.value | json }}</p>
+      <button type="button" (click)="toggleDisabled()">Toggle Disabled</button>
+    </form>
+
   `,
-  imports: [WongBakerFacesComponent],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, WongBakerFacesComponent, WongBakerFaces3Component],
 })
-export class App {
+export class App  {
+  painForm: FormGroup;
+  
   name = 'Angular';
 
   userPainLevel: number | null = null;
+
+  constructor(private fb: FormBuilder) {
+    this.painForm = this.fb.group({
+      // The default value is 0 (No Hurt)
+      painLevel: [0, [Validators.required, Validators.min(0)]] 
+    });
+  }
+
+  toggleDisabled(): void {
+    const control = this.painForm.get('painLevel');
+    if (control?.disabled) {
+      control.enable();
+    } else {
+      control?.disable();
+    }
+  }
 
   handlePainSelection(score: number): void {
     this.userPainLevel = score;

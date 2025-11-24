@@ -1,0 +1,93 @@
+
+.pain-scale-container {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .faces-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  .face-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+    flex: 1; /* Makes each face take up equal space */
+  }
+  
+  .face-item:hover {
+    background-color: #f0f0f0;
+    border-color: #aaa;
+  }
+  
+  .face-item.selected {
+    border-color: #007bff; /* Highlight selected face */
+    background-color: #e6f7ff;
+    box-shadow: 0 0 5px #007bff;
+  }
+  
+  /*.face-visual {
+    font-size: 3rem;
+    line-height: 1;
+  }*/
+  
+  .face-score {
+    font-weight: bold;
+    margin-top: 5px;
+    font-size: 1.2rem;
+    color: #555;
+  }
+  
+  .face-description {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 5px;
+  }
+  
+  .selection-feedback {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #d4edda;
+    color: #155724;
+    border-radius: 5px;
+  }
+/* ... other CSS styles remain the same ... */
+
+.face-visual {
+    /* Remove font size styles as we are using an image now */
+    line-height: 1;
+  }
+  
+  .face-svg {
+    /* Define a fixed size for the SVG image */
+    width: 80px; /* Adjust as needed */
+    height: 80px; /* Adjust as needed */
+    display: block;
+  }
+  
+
+/* ... existing styles for .pain-scale-container and .face-item ... */
+
+.pain-scale-container.disabled .face-item {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none; /* Prevents clicks on children */
+  }
+  
+  .pain-scale-container.disabled .face-item:hover {
+    background-color: transparent; /* Remove hover effect when disabled */
+    border-color: transparent;
+  }

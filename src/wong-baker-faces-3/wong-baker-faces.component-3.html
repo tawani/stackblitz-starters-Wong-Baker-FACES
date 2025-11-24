@@ -1,0 +1,26 @@
+<div class="pain-scale-container" [class.disabled]="isDisabled">
+    <h2>Wong-Baker FACES Pain Rating Scale</h2>
+  
+    <div class="faces-grid">
+      <div
+        *ngFor="let face of faces"
+        class="face-item"
+        [class.selected]="face.value === selectedPainScore"
+        (click)="selectScore(face.value)"
+        role="button"
+        tabindex="0"
+        [attr.aria-disabled]="isDisabled"
+      >
+        <div class="face-visual">
+          <img [src]="face.svgPath" [alt]="face.description" class="face-svg" />
+        </div>
+        
+        <div class="face-score">{{ face.value }}</div>
+        <div class="face-description">{{ face.description }}</div>
+      </div>
+    </div>
+  
+    <div *ngIf="selectedPainScore !== null && !isDisabled" class="selection-feedback">
+      You selected a pain score of: <strong>{{ selectedPainScore }}</strong>
+    </div>
+  </div>
